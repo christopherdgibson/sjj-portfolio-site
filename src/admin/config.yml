@@ -1,0 +1,163 @@
+backend:
+  name: git-gateway
+  branch: main
+
+local_backend: true
+
+media_folder: "src/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "site_data"
+    label: "Site Content"
+    files:
+      - name: "home_page"
+        label: "Home Page"
+        file: "src/_data/home.json"
+        fields:
+        - name: "hero"
+          label: "Homepage Hero"
+          widget: "object"
+          fields:
+            - { name: "eyebrow", label: "Small Label Above Title", widget: "string", required: false }
+            - { name: "title", label: "Main Title", widget: "string" }
+            - name: "leads"
+              label: "Short Intro"
+              widget: "list"
+              field: { name: "lead", label: "Lead Line", widget: "text" }
+            - { name: "image", label: "Hero Photo (optional)", widget: "image", required: false }
+            - { name: "imageAlt", label: "Hero Photo Alt Text", widget: "string", required: false }
+            - { name: "credit", label: "Credit / Line Detail", widget: "string", required: false }
+        - name: "cards"
+          label: "Navigation Cards"
+          widget: "list"
+          fields:
+            - { name: "title", label: "Title", widget: "string", required: true }
+            - { name: "description", label: "Description", widget: "string", required: false }
+            - { name: "url", label: "Page Link or Url", widget: "string", required: true }
+            - { name: "image", label: "Image", widget: "image", required: false }
+            - { name: "imageAlt", label: "Image Alt Text", widget: "string", required: false }
+
+      - name: "biography_page"
+        label: "Biography Page"
+        file: "src/_data/biography.json"
+        fields:
+          - name: "hero"
+            label: "Hero Section"
+            widget: "object"
+            fields:
+              - { name: "title", label: "Title", widget: "string" }
+              - { name: "subtitle", label: "Subtitle", widget: "string", required: false }
+              - name: "paragraphs"
+                label: "Paragraphs"
+                widget: "list"
+                field: { name: "paragraph", label: "Paragraph", widget: "markdown" }
+              - { name: "image", label: "Hero Image", widget: "image", required: false }
+              - { name: "imageAlt", label: "Hero Image Alt Text", widget: "string", required: false }
+              - { name: "credit", label: "Credit / Line Detail", widget: "string", required: false }
+
+          - name: "trioPhotos"
+            label: "Three Featured Photos"
+            widget: "list"
+            max: 3
+            fields:
+              - { name: "image", label: "Photo", widget: "image" }
+              - { name: "imageAlt", label: "Alt Text", widget: "string", required: false }
+              - { name: "credit", label: "Credit / Line Detail", widget: "string", required: false }
+
+          - name: "bio"
+            label: "Biography Text"
+            widget: "object"
+            fields:
+              - { name: "heading", label: "Section Heading", widget: "string" }
+              - { name: "image", label: "Image", widget: "image" }
+              - { name: "imageAlt", label: "Alt Text", widget: "string", required: false }
+              - { name: "credit", label: "Photo Credit", widget: "string", required: false }
+              - name: "paragraphs"
+                label: "Paragraphs"
+                widget: "list"
+                field: { name: "paragraph", label: "Paragraph", widget: "text" }
+
+          - name: "gallery"
+            label: "Additional Photos"
+            widget: "list"
+            fields:
+              - { name: "image", label: "Image", widget: "image" }
+              - { name: "imageAlt", label: "Alt Text", widget: "string", required: false }
+              - { name: "title", label: "Title", widget: "string", required: false }
+              - { name: "location", label: "Location", widget: "string", required: false }
+              - { name: "credit", label: "Photo Credit", widget: "string", required: false }
+
+      - name: "videos_page"
+        label: "Videos Page"
+        file: "src/_data/videos.json"
+        fields:
+        - { name: "pageTitle", label: "Page Title", widget: "string", default: "Videos" }
+        - { name: "intro", label: "Intro Text", widget: "text", required: false }
+        - name: "items"
+          label: "Videos"
+          widget: "list"
+          fields:
+            - { name: "title", label: "Video Title", widget: "string" }
+            - { name: "subTitle", label: "Video Sub-title", widget: "string" }
+            - { name: "videoUrl", label: "Video File or URL", widget: "string" }
+            - { name: "poster", label: "Poster Image (Optional)", widget: "image", required: false }
+            - name: "credits"
+              label: "Credits"
+              widget: "list"
+              required: false
+              fields:
+                - { name: "role", label: "Role (e.g. Director)", widget: "string" }
+                - { name: "name", label: "Name", widget: "string" }
+            - name: "about"
+              label: "About"
+              widget: "list"
+              required: false
+              fields:
+                - { name: "paragraph", label: "Paragraph", widget: "text" }
+            - { name: "description", label: "Description (Optional)", widget: "text", required: false }
+
+      - name: "projects_page"
+        label: "Projects Page"
+        file: "src/_data/projects.json"
+        fields:
+          - name: "ongoing"
+            label: "Ongoing Projects"
+            widget: "list"
+            fields:
+              - { name: "title", label: "Title", widget: "string" }
+              - { name: "image", label: "Image", widget: "image", required: false }
+              - { name: "imageAlt", label: "Image Alt Text", widget: "string", required: false }
+              - name: "lines"
+                label: "Description Lines"
+                widget: "list"
+                field: { name: "line", label: "Line", widget: "string" }
+
+          - name: "past"
+            label: "Past Projects"
+            widget: "list"
+            fields:
+              - { name: "year", label: "Year", widget: "string", required: false }
+              - { name: "title", label: "Title", widget: "string" }
+              - { name: "credit", label: "Credit / Line Detail", widget: "string", required: false }
+              - { name: "meta", label: "Venue / Role / Location", widget: "string", required: false }
+
+      - name: "contact_page"
+        label: "Contact Page"
+        file: "src/_data/contact.json"
+        fields:
+          - { name: "pageTitle", label: "Page Title", widget: "string", default: "Contact" }
+          - { name: "intro", label: "Intro Text", widget: "text", required: false }
+          - { name: "email", label: "Contact Email", widget: "string", required: false }
+          - name: "socials"
+            label: "Social Media Links"
+            widget: "list"
+            required: false
+            fields:
+              - label: "Platform"
+                name: "platform"
+                widget: "select"
+                options: ["instagram", "facebook", "vimeo"]
+              - { name: "label", label: "Display Name", widget: "string", required: false }
+              - { name: "handle", label: "Handle", widget: "string", required: false }
+              - { name: "url", label: "URL", widget: "string", required: false }

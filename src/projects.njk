@@ -1,0 +1,57 @@
+---
+layout: base.njk
+title: Projects
+---
+
+<section class="projects-page">
+  <section class="ongoing-projects" aria-labelledby="ongoing-heading">
+    <h1 id="ongoing-heading" class="page-heading">Ongoing</h1>
+
+    {% for item in projects.ongoing %}
+      <article class="ongoing-item{% if loop.index0 % 2 == 1 %} ongoing-item--reversed{% endif %}">
+        <div class="ongoing-item__text">
+          <h2>{{ item.title }}</h2>
+          {% for line in item.lines %}
+            <p>{{ line }}</p>
+          {% endfor %}
+        </div>
+
+        <div class="ongoing-item__media">
+          <img
+            src="{{ item.image | url }}"
+            alt="{{ item.imageAlt or item.title }}"
+            class="lightbox-trigger"
+            data-full-src="{{ item.image | url }}"
+            data-title="{{ item.title or '' }}"
+            data-credit="{{ item.credit or '' }}"
+          />
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+
+  <section class="past-projects" aria-labelledby="past-heading">
+    <h2 id="past-heading">Past</h2>
+
+    <ul class="past-list">
+      {% set currentYear = "" %}
+      {% for entry in projects.past %}
+        {% if entry.year and entry.year != currentYear %}
+          {% set currentYear = entry.year %}
+          <li class="past-year-heading">
+            <h3>{{ currentYear }}</h3>
+          </li>
+        {% endif %}
+
+        <li class="past-item" data-preview-img={{entry.image}}>
+          <div class="past-item__main">
+            <strong>{{ entry.title }}</strong>{% if entry.credit %} <span class="past-item__credit">{{ entry.credit }}</span>{% endif %}
+          </div>
+          {% if entry.meta %}
+            <div class="past-item__meta">{{ entry.meta }}</div>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+</section>

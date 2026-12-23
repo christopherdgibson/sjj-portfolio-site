@@ -1,0 +1,122 @@
+---
+layout: base.njk
+title: Contact
+---
+
+<section class="contact-page">
+  <section class="contact-header">
+    <h1 class="page-heading">{{ contact.pageTitle | default("Contact") }}</h1>
+    {% if contact.intro %}
+      <p class="contact-intro">{{ contact.intro }}</p>
+    {% endif %}
+  </section>
+
+  <div class="contact-grid">
+    {% if contact.email and (contact.email | trim) %}
+      <div class="contact-block">
+        <span class="contact-label">Email</span>
+        <div class="contact-email-row">
+          <a href="mailto:{{ contact.email | trim }}" class="contact-email" data-email-value="{{ contact.email | trim }}">{{ contact.email | trim }}</a>
+          <!--<div class="copy-email-btn-wrapper">
+          <span class="copy-email-status" role="status" aria-live="polite" data-copy-status></span>--!>
+            <button
+              type="button"
+              class="copy-email-btn"
+              data-copy-email
+              aria-label="Copy email address"
+              title="Copy email address"
+            >
+
+              <svg
+                class="copy-email-btn__icon copy-email-btn__icon--copy"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <!--<rect x="9" y="9" width="11" height="11" rx="2.5" />
+                <path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5" /> --!>
+                <rect x="8" y="3" width="8" height="4" rx="1.5" />
+                <path d="M8 5H6.5A2.5 2.5 0 0 0 4 7.5v11A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-11A2.5 2.5 0 0 0 17.5 5H16" />
+              </svg>
+
+              <svg
+                class="copy-email-btn__icon copy-email-btn__icon--check"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
+            </button>
+          <!--</div>--!>
+        </div>
+        <span class="copy-email-status" role="status" aria-live="polite" data-copy-status></span>
+      </div>
+    {% endif %}
+
+    {% set activeSocials = [] %}
+    {% for item in contact.socials %}
+      {% if item.url and (item.url | trim) %}
+        {% set activeSocials = (activeSocials.push(item), activeSocials) %}
+      {% endif %}
+    {% endfor %}
+
+    {% if activeSocials.length %}
+      <div class="contact-block">
+        <span class="contact-label">Channels</span>
+        <ul class="contact-icon-grid">
+          {% for item in activeSocials %}
+            {% set key = (item.platform or item.label or "") | lower | trim %}
+            <li class="contact-icon-cell">
+              <a
+                href="{{ item.url | trim }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-icon-card"
+                aria-label="{{ item.label or item.platform }}"
+              >
+                <span class="contact-icon-card__icon" aria-hidden="true">
+                  {% if key == "instagram" %}
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+                      <circle cx="12" cy="12" r="4.2" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                  {% elif key == "facebook" %}
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v3.5H8V21h3.5v-7.5H14l.5-3.5h-3V7.8c0-.7.5-1.3 1.3-1.3H15V3z" />
+                    </svg>
+                  {% elif key == "vimeo" %}
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21.5 7.6c-.1 2.2-1.7 5.2-4.8 9-3.2 4.1-5.9 6.2-8.1 6.2-1.4 0-2.5-1.3-3.5-3.8-.6-2.3-1.3-4.6-1.9-6.9-.7-2.6-1.5-3.9-2.4-3.9-.2 0-.9.4-2 1.2L0 5.3c1.3-1.1 2.5-2.3 3.7-3.3 1.6-1.4 2.8-2.1 3.6-2.2 1.9-.2 3.1 1.1 3.6 3.9.6 3.5 1 5.7 1.2 6.6.7 3 1.4 4.5 2.2 4.5.6 0 1.5-.9 2.7-2.8 1.2-1.9 1.8-3.3 1.9-4.3.2-1.6-.4-2.4-1.8-2.4-.7 0-1.3.2-2 .5 1.3-4.3 3.9-6.4 7.7-6.3 2.8.1 4.1 1.9 3.8 5.2z" />
+                    </svg>
+                  {% else %}
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7 17L17 7M17 7H8M17 7v9" />
+                    </svg>
+                  {% endif %}
+                </span>
+                <span class="contact-icon-card__name">{{ item.label or item.platform }}</span>
+                {% if item.handle and (item.handle | trim) %}
+                  <span class="contact-icon-card__handle">{{ item.handle | trim }}</span>
+                {% endif %}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  </div>
+</section>

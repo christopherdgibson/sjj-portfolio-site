@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <style>
+            #startupOverlay {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 100;
+            opacity: 1;
+            }
+            #startupOverlay.hidden {
+            transition: opacity 0.15s ease-out;
+            opacity: 0;
+            pointer-events: none;
+            }
+        </style>
+        <base href="/" />
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+        />
+        <title id="title-placeholder">Selby Jenkins - House</title>
+        <link rel="stylesheet" href={{ "/css/style.css" | url }} />
+        <!-- <link rel="icon" type="image/x-icon" href="/images/favicon.ico" /> -->
+        <link rel="icon" type="image/svg+xml" href={{ "/images/favicon.svg" | url }}/>
+        <script>
+            (function () {
+                var root = document.documentElement;
+                var saved = localStorage.getItem("theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                
+
+                var dark = matchMedia("(prefers-color-scheme: dark)").matches;
+                try {
+                    var t = localStorage.getItem("theme");
+                    if (t) dark = t === "dark";
+                } catch (e) {}
+                root.dataset.theme = dark ? "dark" : "light";
+
+                try {
+                    var h = JSON.parse(localStorage.getItem("hue"));
+                    if (h && isFinite(h.hue) && isFinite(h.accent)) {
+                    root.style.setProperty("--hue", h.hue);
+                    root.style.setProperty("--hue-accent", h.accent);
+                    }
+                } catch (e) {}
+            })();
+        </script>
+    </head>
+
+    {% set currentPath = (page.url | url) | replace(r/\/+$/, "") %}
+    {% set homePath = ("/" | url) | replace(r/\/+$/, "") %}
+    {% set projectsPath = ("/projects/" | url) | replace(r/\/+$/, "") %}
+    {% set bioPath = ("/biography/" | url) | replace(r/\/+$/, "") %}
+    {% set videosPath = ("/videos/" | url) | replace(r/\/+$/, "") %}
+
+    {% set contactPath = ("/contact/" | url) | replace(r/\/+$/, "") %}
+
+    {% set projectsActive = (currentPath == projectsPath) or (currentPath.startsWith(projectsPath + "/")) %}
+    {% set bioActive = (currentPath == bioPath) or (currentPath.startsWith(bioPath + "/")) %}
+    {% set videosActive = (currentPath == videosPath) or (currentPath.startsWith(videosPath + "/")) %}
+    {% set homeActive = bioActive or videosActive %}
+
+    <header class="site-header">
+        <a href="{{ '/' | url }}" class="site-header__name">{{ site.name | default("Selby Jenkins") }}</a>
+        
+        <button
+            type="button"
+            class="nav-toggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+        >
+            <span class="nav-toggle__lines" aria-hidden="true"></span>
+        </button>
+
+        <nav id="primary-nav"class="site-nav" aria-label="Primary">
+            <div class="site-nav__item">
+                <a
+                    href="{{ '/' | url }}"
+                    {% if currentPath == homePath %}
+                    aria-current="page"
+                    {% elif homeActive %}
+                    data-section-active="true"
+                    {% endif %}
+                >House</a>
+
+                <ul class="site-nav__submenu">
+                    <li>
+                        <a
+                            href="{{ '/biography/' | url }}"
+                            {% if currentPath == bioPath %}
+                            aria-current="page"
+                            {% elif bioActive %}
+                            data-section-active="true"
+                            {% endif %}
+                        >Biography</a>
+                    </li>
+                    <li>
+                        <a
+                            href="{{ '/videos/' | url }}"
+                            {% if currentPath == videosPath %}
+                            aria-current="page"
+                            {% elif videosActive %}
+                            data-section-active="true"
+                            {% endif %}
+                        >Videos</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="site-nav__item">
+                <a
+                    href="{{ '/projects/' | url }}"
+                    {% if currentPath == projectsPath %}
+                        aria-current="page"
+                    {% elif projectsActive %}
+                        data-section-active="true"
+                    {% endif %}
+                >Projects</a>
+
+                <ul class="site-nav__submenu">
+                    <li>
+                        <a href="{{ '/projects/#ongoing-heading' | url }}">Ongoing</a>
+                    </li>
+                    <li>
+                        <a href="{{ '/projects/#past-heading' | url }}">Past</a>
+                    </li>
+                </ul>
+            </div>
+
+            <a
+                href="{{ '/contact/' | url }}"
+                {% if currentPath == contactPath %}
+                aria-current="page"
+                {% endif %}
+            >Contact</a>
+
+            <button class="theme-toggle" id="theme" type="button" aria-label="Switch colour theme" data-theme-toggle>
+                <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+                <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+            </button>
+        </nav>
+    
+    </header>
+
+    <main>
+        <div class="scroll-progress"></div>
+        {{ content | safe }}
+    </main>
+
+    <dialog id="lightbox-dialog" class="lightbox-dialog" aria-label="Enlarged image preview">
+        <div class="lightbox-dialog__body">
+            <button type="button" class="lightbox-dialog__close" aria-label="Close preview">&times;</button>
+            <img class="lightbox-dialog__img" src="" alt="" />
+            <div class="lightbox-dialog__caption">
+            <strong class="lightbox-dialog__title"></strong>
+            <span class="lightbox-dialog__meta"></span>
+            </div>
+        </div>
+    </dialog>
+
+    <footer class="site-footer">
+        <div class="image-wrapper">
+            <img src="{{  "/images/footer-backdrop.jpg" | url }}"/>
+        </div>
+        <div class="footer-inner">
+            <span>&copy; 2026 Selby Jenkins</span>
+            <span><a href="https://tidal.com/playlist/3b84aa1e-c3e7-45da-af7c-5af7aa75ea00" target="_blank">thanks for being here</a></span>
+        </div>
+    </footer>
+
+    <script type="module" src={{"/js/main.js" | url}}></script>
+</html>

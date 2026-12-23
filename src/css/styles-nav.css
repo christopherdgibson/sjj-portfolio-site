@@ -1,0 +1,235 @@
+/* nav a {text-decoration: none;padding-bottom: 0.2rem;border-bottom: 2px solid transparent;}
+nav a[aria-current="page"] {border-bottom-color: currentColor;} */
+
+/* Header / footer */
+/* .site-header{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.5rem var(--gutter);border-bottom:1px solid var(--rule)}
+.site-header__name{font:400 1.75rem/1 var(--serif);text-decoration:none}
+.site-nav{display:flex;gap:1.75rem;font-size:.95rem}
+.site-nav a{text-decoration:none;padding-bottom:.15rem;border-bottom:1px solid transparent}
+.site-nav a[data-section-active="true"] {border-bottom-color: currentColor;}
+.site-nav a:hover,.site-nav a[aria-current="page"]{border-bottom-color:var(--blue)} */
+/* .site-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:2.5rem var(--gutter);margin-top:6rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem} */
+.site-footer {
+    position: relative;
+    border-top: 1px solid var(--rule);
+    min-height:10rem;
+    margin-top: 6rem;
+    overflow: clip;
+}
+.site-footer a{
+    color: var(--ink);
+    text-decoration-color: var(--ink);
+}
+.site-footer .image-wrapper {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+.site-footer img {
+    position: absolute;
+    object-fit: cover;
+    z-index: -1;
+    width: 100%;
+    /* height: 100%; */
+    top: -50%;
+}
+
+.site-footer .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    height: 100%;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 2.5rem var(--gutter);
+    /* color: var(--muted); */
+    font-size: 0.9rem;
+}
+
+.theme-toggle{width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:border-color .2s,transform .4s}
+.theme-toggle:hover{border-color:var(--accent);transform:rotate(30deg)}
+.theme-toggle svg{width:1.15rem;height:1.15rem}
+.theme-toggle .moon{display:none}
+[data-theme="dark"] .theme-toggle .sun{display:none}
+[data-theme="dark"] .theme-toggle .moon{display:block}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.5rem var(--gutter);
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-header__name {
+  font: 400 1.75rem/1 var(--serif);
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  align-items: baseline;
+  gap: 1.75rem;
+  font-size: 0.95rem;
+}
+
+.site-nav__item {
+  position: relative;
+}
+
+.site-nav a {
+  text-decoration: none;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid transparent;
+}
+
+.site-nav a[data-section-active="true"] {
+  border-bottom-color: currentColor;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  border-bottom-color: var(--blue);
+}
+
+/* Sub-menu dropdown */
+.site-nav__submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 11rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  list-style: none;
+  background: var(--floor);
+  /* border: 1px solid var(--rule); */
+  z-index: 20;
+}
+
+/* Bridge the small gap so moving the pointer from parent link to submenu doesn't close it */
+.site-nav__submenu::before {
+  content: "";
+  position: absolute;
+  top: -0.6rem;
+  left: 0;
+  right: 0;
+  height: 0.6rem;
+}
+
+.site-nav__submenu li + li {
+  margin-top: 0.35rem;
+}
+
+.site-nav__submenu a {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Show on hover or keyboard focus inside the item */
+.site-nav__item:hover .site-nav__submenu,
+.site-nav__item:focus-within .site-nav__submenu {
+  display: block;
+}
+
+.nav-toggle {
+  display: none;
+  padding: 0.5rem;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nav-toggle__lines {
+  position: relative;
+  display: block;
+  width: 1.4rem;
+  height: 1rem;
+}
+
+.nav-toggle__lines::before,
+.nav-toggle__lines::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.2s ease, top 0.2s ease;
+}
+
+.nav-toggle__lines::before {
+  top: 0.25rem;
+}
+
+.nav-toggle__lines::after {
+  top: 0.7rem;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__lines::before {
+  top: 0.475rem;
+  transform: rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__lines::after {
+  top: 0.475rem;
+  transform: rotate(-45deg);
+}
+
+@media (max-width: 767px) {
+  .site-header {
+    position: relative;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .site-nav {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    /* width: 100%;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule); */
+  }
+
+  .site-nav.is-open {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 1rem var(--gutter);
+    background: var(--floor, #ffffff);
+    border-bottom: 1px solid var(--rule);
+    z-index: 30;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Keep sub-menus stacked in-flow on mobile instead of floating off-screen */
+  .site-nav__submenu {
+    position: static;
+    display: block;
+    margin-top: 0.4rem;
+    padding: 0 0 0 1rem;
+    border: 0;
+    background: transparent;
+  }
+
+  .site-nav__submenu::before {
+    display: none;
+  }
+}

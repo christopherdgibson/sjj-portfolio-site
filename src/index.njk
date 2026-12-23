@@ -1,0 +1,62 @@
+---
+layout: base.njk
+title: "Selby Jenkins - Home"
+---
+
+<section class="page-container home-page">
+  {% if home.hero %}
+  <header class="home-hero{% if home.hero.image %} home-hero--with-media{% endif %}">
+    <div class="home-hero__text">
+      {% if home.hero.eyebrow %}
+        <p class="home-hero__eyebrow">{{ home.hero.eyebrow }}</p>
+      {% endif %}
+      <h1 class="home-hero__title">{{ home.hero.title }}</h1>
+      {% if home.hero.leads %}
+        {% for lead in home.hero.leads %}
+            <p class="home-hero__lead">{{ lead }}</p>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    <!--
+    {% if home.hero.image %}
+      <div class="home-hero__media">
+        <img
+          src="{{ home.hero.image | url }}"
+          alt="{{ home.hero.imageAlt or home.hero.title }}"
+          class="home-hero__img lightbox-trigger"
+          data-full-src="{{ home.hero.image | url }}"
+          data-title="{{ home.hero.imageAlt or home.hero.title }}"
+          data-credit="{{ home.hero.credit or '' }}"
+        />
+      </div>
+    {% endif %}
+    --!>
+  </header>
+{% endif %}
+
+  <div class="home-cards">
+    {% for card in home.cards %}
+      <div class="home-card__slot">
+        <a href="{{ card.url | url }}" class="home-card">
+          <img
+            src="{{ card.image | url }}"
+            alt="{{ card.imageAlt or card.title }}"
+            class="home-card__img"
+          />
+
+          <div class="home-card__scrim" aria-hidden="true"></div>
+
+          <div class="home-card__overlay">
+            <h2 class="home-card__title">{{ card.title }}</h2>
+
+            <div class="home-card__details">
+              <p class="home-card__description">{{ card.description }}</p>
+              <span class="home-card__cta">Explore {{ card.title }} &rarr;</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+</section>

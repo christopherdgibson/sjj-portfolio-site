@@ -1,0 +1,114 @@
+---
+layout: base.njk
+title: Biography
+---
+
+<section class="page-container biography-page">
+  {# 1. Hero Section #}
+  <section class="bio-hero">
+
+    <div class="bio-hero__content">
+      <h1 class="page-heading">{{ biography.hero.title }}</h1>
+       
+      {% if biography.hero.subtitle %}
+        <p class="bio-hero__subtitle">{{ biography.hero.subtitle }}</p>
+      {% endif %}
+    {% if biography.hero.image %}
+      <div class="bio-hero__media">
+        <img
+          src="{{ biography.hero.image | url }}"
+          alt="{{ biography.hero.imageAlt }}"
+          class="lightbox-trigger"
+          data-full-src="{{ biography.hero.image | url }}"
+          data-title="{{ biography.hero.imageAlt }}"
+          data-credit="{{ biography.hero.credit or '' }}"
+        />
+      </div>
+    {% endif %}
+    {% for paragraph in biography.hero.paragraphs %}
+        <p>{{ paragraph }}</p>
+    {% endfor %}
+    </div>
+  </section>
+
+  {# 2. Three Adaptable Photos #}
+  {% if biography.trioPhotos and biography.trioPhotos.length %}
+    <section class="bio-trio" aria-label="Featured photos">
+      {% for photo in biography.trioPhotos %}
+        <figure class="bio-trio__item">
+          <img
+            src="{{ photo.image | url }}"
+            alt="{{ photo.imageAlt }}"
+            class="lightbox-trigger"
+            data-full-src="{{ photo.image | url }}"
+            data-title="{{ photo.imageAlt }}"
+            data-credit="{{ photo.credit or '' }}"
+          />
+        </figure>
+      {% endfor %}
+    </section>
+  {% endif %}
+
+  {# 3. Biography Title, Text & Headshot #}
+  <section class="bio-text" aria-labelledby="bio-heading">
+    <h2 id="bio-heading">{{ biography.bio.heading }}</h2>
+
+    <div class="bio-text__copy">
+      {% for paragraph in biography.bio.paragraphs %}
+        <p>{{ paragraph | mdInline | safe }}</p>
+      {% endfor %}
+    </div>
+
+    {% if biography.bio.image %}
+      <figure class="bio-text__media">
+        <img
+          src="{{ biography.bio.image | url }}"
+          alt="{{ biography.bio.imageAlt or biography.bio.heading }}"
+          class="lightbox-trigger"
+          data-full-src="{{ biography.bio.image | url }}"
+          data-title="{{ biography.bio.heading }}"
+          data-credit="{{ biography.bio.credit or '' }}"
+        />
+        {% if biography.bio.credit %}
+          <figcaption class="bio-text__credit">{{ biography.bio.credit }}</figcaption>
+        {% endif %}
+      </figure>
+    {% endif %}
+  </section>
+
+  {# 4. Addable Pictures with Title, Location & Credit #}
+  {% if biography.gallery and biography.gallery.length %}
+    <section class="bio-gallery" aria-labelledby="bio-gallery-heading">
+      <h2 id="bio-gallery-heading">Gallery</h2>
+
+      <div class="bio-gallery__grid">
+        {% for item in biography.gallery %}
+          <figure class="bio-gallery__card">
+            <div class="bio-gallery__media">
+              <img
+                src="{{ item.image | url }}"
+                alt="{{ item.imageAlt or item.title }}"
+                class="lightbox-trigger"
+                data-full-src="{{ item.image | url }}"
+                data-title="{{ item.title or '' }}"
+                data-location="{{ item.location or '' }}"
+                data-credit="{{ item.credit or '' }}"
+                />
+            </div>
+            <figcaption class="bio-gallery__caption">
+              {% if item.title %}
+                <strong class="bio-gallery__title">{{ item.title }}</strong>
+              {% endif %}
+              {% if item.location %}
+                <span class="bio-gallery__location">{{ item.location }}</span>
+              {% endif %}
+              {% if item.credit %}
+                <span class="bio-gallery__credit">{{ item.credit }}</span>
+              {% endif %}
+            </figcaption>
+          </figure>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+</section>

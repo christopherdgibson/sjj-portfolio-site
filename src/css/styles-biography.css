@@ -1,0 +1,207 @@
+/* Shared page wrapper (reusable on .projects-page and .biography-page) */
+.page-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.page-container h1,
+.page-container h2 {
+  margin-top: 0;
+}
+
+/* --- Biography: Hero --- */
+.bio-hero {
+  margin-bottom: 2.5rem;
+}
+
+.bio-hero__media img {
+  display: block;
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.bio-hero__content {
+  margin-top: 1.25rem;
+}
+
+/* .bio-hero__content h1 {
+  margin-bottom: 0.35rem;
+} */
+
+
+
+h2 {
+  font: 400 clamp(2rem,4vw,3.25rem)/1.05 var(--serif);
+  margin: 0 0 1.25rem;
+}
+
+.bio-hero__subtitle {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  color: #555555;
+  text-align: right;
+}
+
+/* --- Biography: 3 Adaptable Photos --- */
+.bio-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.bio-trio__item {
+  margin: 0;
+}
+
+.bio-trio__item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* --- Biography: Main Text & Headshot --- */
+.bio-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr);
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 3.5rem;
+}
+
+.bio-text__copy {
+  max-width: 65ch;
+}
+
+.bio-text__copy h2 {
+  margin-bottom: 1rem;
+}
+
+.bio-text__copy p {
+  margin: 0 0 1rem;
+  line-height: 1.65;
+}
+
+.bio-text__media {
+  margin: 0;
+}
+
+.bio-text__media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.bio-text__credit {
+  margin-top: 0.45rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: #555555;
+}
+
+@media (max-width: 767px) {
+  .bio-text {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .bio-text__media {
+    max-width: 320px;
+  }
+}
+
+/* --- Biography: Main Text --- */
+.bio-text {
+  margin-bottom: 3.5rem;
+}
+
+.bio-text h2 {
+  margin-bottom: 1rem;
+  grid-column: 1/3;
+}
+
+.bio-text p {
+  margin: 0 0 1rem;
+  line-height: 1.65;
+}
+
+/* --- Biography: Addable Photo Gallery --- */
+.bio-gallery {
+  padding-top: 2rem;
+  border-top: 1px solid #e2e2e2;
+}
+
+.bio-gallery h2 {
+  margin-bottom: 1.5rem;
+}
+
+.bio-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.75rem;
+}
+
+.bio-gallery__card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.bio-gallery__media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.bio-gallery__caption {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  line-height: 1.4;
+}
+
+.bio-gallery__title {
+  font-size: 0.98rem;
+}
+
+.bio-gallery__location,
+.bio-gallery__credit {
+  font-size: 0.88rem;
+  color: #555555;
+}
+
+.bio-gallery__credit {
+  font-style: italic;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 767px) {
+  .bio-trio {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .bio-trio__item img {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+.bio-gallery__card {
+  transform: translateY(var(--scatter-y, 0px)) rotate(var(--scatter-rot, 0deg));
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bio-gallery__card:hover,
+.bio-gallery__card:focus-within {
+  transform: translateY(-4px) rotate(0deg);
+}

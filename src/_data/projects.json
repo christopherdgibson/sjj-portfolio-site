@@ -1,0 +1,191 @@
+{
+  "ongoing": [
+    {
+      "title": "STU Arts Dance",
+      "image": "/images/ongoing1.png",
+      "imageAlt": "STU Arts Dance studio session",
+      "lines": [
+        "Teaching",
+        "Sundays - 10-12h",
+        "Absolute Beginner Ballet & Absolute Beginner Commercial Jazz"
+      ]
+    },
+    {
+      "title": "The Administrative Hotel",
+      "image": "/images/ongoing2.png",
+      "imageAlt": "The Administrative Hotel shared artistic workspace",
+      "lines": [
+        "A shared office for artistic projects initiated by SOAP - Shared Office for Artistic Projects"
+      ]
+    },
+    {
+      "title": "Belgian Immigration Manual",
+      "image": "/images/ongoing3.png",
+      "imageAlt": "Belgian Immigration Manual cover and reference guide",
+      "lines": [
+        "A manual for the sake of centralizing immigration information regarding different Visa processes, foreigner’s social rights, and additional resources.",
+        "Contact me if you have information to share."
+      ]
+    }
+  ],
+  "past": [
+    {
+      "year": "2026",
+      "title": "Roméo et Juliette (Opera)",
+      "credit": "by Charles Gounod, Valentina Peleggi & Julia Burbach with choreography by Cameron McMillan",
+      "meta": "La Monnaie / De Munt - Brussels, Belgium - Figurant / Dancer"
+    },
+    {
+      "year": "2026",
+      "title": "Les Garden-Parties de Lausanne Festival - Premiere of MARE",
+      "credit": "",
+      "meta": "Lausanne, Switzerland - Commissioned Artist"
+    },
+    {
+      "year": "2026",
+      "title": "Medusa (Opera)",
+      "credit": "by Iain Bell, Michiel Delanghe & Lydia Steier with choreography by Tabatha McFadyen",
+      "meta": "La Monnaie / De Munt - Brussels, Belgium - Figurant / Dancer"
+    },
+    {
+      "year": "2026",
+      "title": "Blind Date #4",
+      "credit": "by Harvest Moon Collective",
+      "meta": "Brussels, Belgium - Performer"
+    },
+    {
+      "year": "2026",
+      "title": "second degree burn adaptations",
+      "credit": "- Artistic Residency + Showing at Tictac Art Centre",
+      "meta": "Anderlecht, Belgium - Invited Artist"
+    },
+    {
+      "year": "2025",
+      "title": "Diversity in Higher European Dance Education (DDE), an Erasmus+ Research Project (from 2023-2025)",
+      "credit": "",
+      "meta": "Amsterdam (University of Amsterdam), Belgium (P.A.R.T.S.), Sweden (SKH Stockholm), Switzerland (La Manufacture) - Artistic Researcher"
+    },
+    {
+      "year": "2024",
+      "title": "Urinetown: The Musical",
+      "credit": "at the International School of Brussels",
+      "meta": "Watermael-Boitsfort, Belgium - Choreographer"
+    },
+    {
+      "year": "2024",
+      "title": "Fragments III: Ruminating / Fragments IV: Reflections of the Unknown",
+      "credit": "by Aristo Vopěnka",
+      "meta": "Mercerie & Grand Hospice - Brussels, Belgium - Creative Assistant / Movement Director / Performer",
+      "image": "/images/fragments.png"
+    },
+    {
+      "year": "2024",
+      "title": "random goodbyes",
+      "credit": "by David Hernandez, Moya Michael, and Jin Xing Dance Theater",
+      "meta": "Royal Flemish Theater (KVS) - Brussels, Belgium - Performer",
+      "image": "/images/random-goodbyes.png"
+    },
+    {
+      "year": "2024",
+      "title": "Offering for a Monster",
+      "credit": "by Tamara Cubas in collaboration with students of the Royal Conservatory of Antwerp & P.A.R.T.S. GXIII alumni",
+      "meta": "De Singel Theater Studio - Antwerp, Belgium - Performer"
+    },
+    {
+      "year": "2024",
+      "title": "random goodbyes (Premiere)",
+      "credit": "by David Hernandez, Moya Michael, and Jin Xing Dance Theater",
+      "meta": "Theater Young - Shanghai, China - Performer"
+    },
+    {
+      "year": "2023",
+      "title": "Treefort Music Festival in Boise, Idaho",
+      "credit": "",
+      "meta": ""
+    },
+    {
+      "year": "2023",
+      "title": "“in my shakin’ hands”",
+      "credit": "by Selby Jenkins",
+      "meta": "Choreographer & Performer"
+    },
+    {
+      "year": "2023",
+      "title": "Behemoth",
+      "credit": "by Joseph Hernandez",
+      "meta": "Performer"
+    },
+    {
+      "year": "2023",
+      "title": "Egyptian Bubblevision",
+      "credit": "by Angel Abaya & Selby Jenkins",
+      "meta": "Choreographer, Creative Director, and Performer"
+    },
+    {
+      "year": "2023",
+      "title": "Project Flux + WEND and Project Flux + Delicate Steve",
+      "credit": "",
+      "meta": "Performer"
+    },
+    {
+      "year": "2023",
+      "title": "Artistic Residency at GC Het Huys Cultural Center",
+      "credit": "",
+      "meta": "Uccle, Belgium"
+    },
+    {
+      "year": "2023",
+      "title": "Indigo Sparke w/ Selby Jenkins",
+      "credit": "",
+      "meta": "Paleizen 12 - Schaerbeek, Belgium - Performer"
+    },
+    {
+      "year": "2022",
+      "title": "EXiiiT Festival - P.A.R.T.S. Generation XIII Graduation Festival in Forest, Belgium",
+      "credit": "",
+      "meta": ""
+    },
+    {
+      "year": "2022",
+      "title": "in my shakin’ hands",
+      "credit": "by Selby Jenkins",
+      "meta": "Choreographer"
+    },
+    {
+      "year": "2022",
+      "title": "Drumming (fragments)",
+      "credit": "by Anne Teresa de Keersmaeker, Sueyeon Youn",
+      "meta": "Performer"
+    },
+    {
+      "year": "2022",
+      "title": "Dear All (Habbouba Todos)",
+      "credit": "by Jair Jetzehu Montes Rangel",
+      "meta": "Performer"
+    },
+    {
+      "year": "2022",
+      "title": "Offering for a Monster",
+      "credit": "by Tamara Cubas",
+      "meta": "Performer"
+    },
+    {
+      "year": "2022",
+      "title": "Today at the Train Station",
+      "credit": "by Maria Hassabi at Slow (36H) Festival / Trains & Tracks",
+      "meta": "partnered with P.A.R.T.S., Concertgebouw Brugge, Europalia - Brugge, Belgium - Performer"
+    },
+    {
+      "year": "2022",
+      "title": "i(t) could be anything (?)",
+      "credit": "by Selby Jenkins in support of the Black Mutual Aid Fund",
+      "meta": "LED - Boise, Idaho - Choreographer / Performer"
+    },
+    {
+      "year": "2021",
+      "title": "NECROPOLIS",
+      "credit": "by Arkadi Zaides",
+      "meta": "Brussels, Belgium - Intern"
+    }
+  ]
+}

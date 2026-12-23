@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="xMidYMid meet" height="200" width="200" xmlns="http://www.w3.org/2000/svg" data-type="color" role="presentation" viewBox="69.5 69.5 60 60">
+  <g style="--bg-fill: #0d1f2d; --custom-fill: #f08e80; --edge-color: #ffffff; --text-color: #ffffff; --font-size: 72px;">
+    <!-- background -->
+    <rect fill="var(--custom-fill)" width="60" height="60" x="69.5" y="69.5"></rect>
+
+    <!-- text on front face -->
+    <text xml:space="preserve" text-anchor="start" font-family="Georgia, serif" font-size="var(--font-size)" font-weight="700" x="65" y="90" fill="var(--text-color)">S</text>
+    <text xml:space="preserve" text-anchor="start" font-family="Georgia, serif" font-size="var(--font-size)" font-weight="700" x="90" y="140" fill="var(--text-color)">J</text>
+    
+  </g>
+</svg>

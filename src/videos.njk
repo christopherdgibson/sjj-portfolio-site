@@ -1,0 +1,84 @@
+---
+layout: base.njk
+title: Videos - Selby Jenkins
+---
+
+<section class="page-container videos-page">
+  <section class="videos-header">
+    <h1 class="page-heading">{{ videos.pageTitle | default("Videos") }}</h1>
+    {% if videos.intro %}
+      <p class="videos-intro">{{ videos.intro }}</p>
+    {% endif %}
+  </section>
+
+  <!-- <video playsinline="true" webkit-playsinline="" loop="" muted="" autoplay="" src="blob:https://www.selbyjenkins.com/bb4e1a76-31b8-46bf-8157-aee1bec6d7c1"></video> --!>
+
+  <div class="videos-list">
+    {% for item in videos.items %}
+    {% set url = item.videoUrl | default("") %}
+    {% set isYoutube = ("youtube.com" in url) or ("youtu.be" in url) %}
+    {% set isVimeo = "vimeo.com" in url %}
+
+    <article class="video-item">
+      <h2 class="video-item__title">{{ item.title }}</h2>
+
+      <div class="video-item__player">
+        {% if isYoutube %}
+          {# Extract YouTube ID or store embedUrl directly in JSON for simplest CMS editing #}
+          <iframe
+            src="{{ item.embedUrl | default(url) }}"
+            title="{{ item.title }}"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        {% elif isVimeo %}
+          <iframe
+            src="{{ item.embedUrl | default(url) }}"
+            title="{{ item.title }}"
+            loading="lazy"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        {% else %}
+          <video
+            controls
+            preload="metadata"
+            {% if item.poster %}poster="{{ item.poster | url }}"{% endif %}
+          >
+            <source src="{{ url | url }}" />
+            Your browser does not support the video tag.
+          </video>
+        {% endif %}
+      </div>
+      {% if item.subtitle and item.subtitle.length %}
+        <p>{{ item.subtitle }}</p>
+      {% endif %}
+      {% if item.credits and item.credits.length %}
+        <p class="video-item__credits">
+          {% for credit in item.credits %}
+            <span class="video-item__credit">
+              <strong>{{ credit.role }}:</strong> {{ credit.name }}
+            </span>{% if not loop.last %} <span class="video-item__sep" aria-hidden="true">/</span> {% endif %}
+          {% endfor %}
+        </p>
+      {% endif %}
+
+      {% if item.about and item.about.length %}
+      <div class="video-item__description">
+        <p><strong>About</strong></p>
+          {% for item in item.about %}
+            <p class="video-item__credit">
+              {{ item }}
+            </p>
+          {% endfor %}
+          </div>
+      {% endif %}
+
+      {% if item.description %}
+        <p class="video-item__description">{{ item.description }}</p>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>

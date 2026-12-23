@@ -1,0 +1,114 @@
+{
+  "pageTitle": "Videos",
+  "intro": "Selected video works, documentation, and excerpts (NEED TO PUT HERE LOOPING VIDEO.",
+  "items": [
+    {
+      "title": "Performance Reel & Video Work",
+      "videoUrl": "https://i.vimeocdn.com/video/2141625866-98db8bff2328bac4114ab9b3c0247f9497804ca8393eed06c3287b87bf432a0c-d?mw=2100&mh=1183&q=70",
+      "poster": "",
+      "credits": [{ "role": "Producer", "name": "Selby Jenkins" }]
+    },
+    {
+      "title": "Sleepy Shine (Official Music Video) - Angel Abaya",
+      "videoUrl": "/videos/fragments-iii-excerpt.mp4",
+      "poster": "/images/video-poster-01.jpg",
+      "credits": [
+        { "role": "Director", "name": "Jacob Heus" },
+        { "role": "Creative Directors", "name": "Jacob Heus & Selby Jenkins" },
+        {
+          "role": "Directors of Photography",
+          "name": "Thomas Mets & Soul Van Schaik"
+        },
+        { "role": "Editing", "name": "Jacob Heus & Thomas Mets" },
+        { "role": "Production Assistant", "name": "Liesbeth Collin" },
+        { "role": "Music Written and Recorded", "name": "Angel Abaya" },
+        { "role": "Music Mastering", "name": "Sam Lay" },
+        {
+          "role": "Dancers",
+          "name": "Marlla Araújo, Daniel Cantero, Magdelaine Hodebourg, Selby Jenkins, Lobke Leemans, & Marita Schwanke"
+        }
+      ]
+    },
+    {
+      "title": "in my shakin’ hands - Selby Jenkins",
+      "subTitle": "Premiered at the P.A.R.T.S. GXIII Festival EXiiiT in July 2022.",
+      "videoUrl": "/videos/fragments-iii-excerpt.mp4",
+      "poster": "/images/video-poster-01.jpg",
+      "credits": [
+        { "role": "Concept and Production", "name": "Selby Jenkins" },
+        {
+          "role": "Music",
+          "name": "Tsegue-Maryam Guebrou, Adrianne Lenker, and Justin Vernon"
+        },
+        {
+          "role": "Support & Special Thanks",
+          "name": "Angel Abaya, Per Anders-Solli, Trisha Brown, Brad and Kelsie Conger, Charlie Jenkins, Chuck and Sherry Jenkins, Sara Jenkins, Diane Madden, Bart and Kathleen Neyt, Michiel Neyt, Steven Peeters, and Jamie Shropshire. "
+        }
+      ],
+      "about": [
+        "To Teresa and Fred.",
+        "in my shakin’ hands is a solo performance made and performed by Selby Jenkins. It attempts to manifest, and furthermore, retrieve the stories of two of her grandparents prematurely lost to suicide. This performance mystically hypothesizes memories about Selby’s grandparents Teresa Servatius and Fred C. Jenkins, rendering multiplicit potentialities of their ‘future’ mobility extrapolated through the descendant’s body and imagination. Uncovering a deeply personal yet profoundly political resonance of war in US American sociocultural domestic life, and the subsequent mental illness and disease created thereafter, in my shakin’ hands delicately dissects a family lineage entrenched with violence, bearing generational echoes and carrying blood across oceans."
+      ],
+      "description": "This rendering of my grandparent’s stories as the foundational theme of my solo functions to trace and recover a historical map of my lineage, however cloaked in mystery. I employed research tactics in order to conjure the stories of my grandparents through my parents and family members: collecting information, images, and conventions that I have physicalized into a movement and spoken-word score. Inspired by Skymap (1969) by Trisha Brown, in my shakin’ hands is an attempt at an ancestral cartography, striving to (re)generate the perilous lives of two important people in mine and my parent’s life that I never had the chance to meet. This piece has encouraged, and sometimes forced me, to sit with the effects that generational trauma, coated with many acts of violence, has imposed on my physical body and emotional being. in my shakin’ hands hopes to lay bare the ambiguity of my grandparent’s stories, interlinking them into my life and shaking the trauma loose through my body that comes with their stories, and that of their continued lineage."
+    },
+    {
+      "title": "Snow Cones - LED",
+      "videoUrl": "/videos/fragments-iii-excerpt.mp4",
+      "poster": "/images/video-poster-01.jpg",
+      "credits": [
+        { "role": "Choreography & Videography", "name": "Lauren Edson" },
+        {
+          "role": "Music",
+          "name": "“Sad Song” by Andrew Stensaas ft. Angel Abaya"
+        },
+        { "role": "Dancer", "name": "Selby Jenkins" },
+        { "role": "Special Thanks", "name": "Alano Club in Boise, Idaho" }
+      ]
+    },
+    {
+      "title": "At The Door - A Short Film - Daniel Ojeda, Taylor Robert Hawkins",
+      "videoUrl": "/videos/fragments-iii-excerpt.mp4",
+      "poster": "/images/video-poster-01.jpg",
+      "credits": [
+        { "role": "Director", "name": "Taylor Robert Hawkins" },
+        { "role": "Choreography", "name": "Daniel Ojeda" },
+        { "role": "Performer", "name": "Selby Jenkins" },
+        { "role": "Music", "name": "Wings (all rights reserved)" },
+        {
+          "role": "Supported & Funded by",
+          "name": "Alexa Rose Foundation & The CCC Fund"
+        }
+      ]
+    },
+    {
+      "title": "Grandpa Harry and the Inklings - Brendan Duggan",
+      "subTitle": "Commissioned by Treefort Music Festival, 2019.",
+      "videoUrl": "/videos/fragments-iii-excerpt.mp4",
+      "poster": "/images/video-poster-01.jpg",
+      "credits": [
+        { "role": "Choreography" },
+        { "role": "Direction", "name": "Brendan Duggan" },
+        { "role": "Associate Choreographer", "name": "Ching Ching Wong" },
+        {
+          "role": "Performers",
+          "name": "Antonio Carnell, Carlene Raibley, Ching Ching Wong, Cydney Covert, Ethan Schweitzer-Gaslin, Lydia Sakolsky-Basquill, Madeline Bay, Naomi Rux, Nell Josephine, and Selby Jenkins"
+        },
+        {
+          "role": "Special Thanks",
+          "name": "Arthaus & Ampersand, Neckar Coffee, and The City of Boise."
+        }
+      ]
+    },
+    {
+      "title": "Sand and Bone - Interesting Failure #15 - LED",
+      "videoUrl": "/videos/fragments-iii-excerpt.mp4",
+      "poster": "/images/video-poster-01.jpg",
+      "credits": [
+        { "role": "Choreography", "name": "Lauren Edson" },
+        { "role": "Videography", "name": "Kyle Morck" },
+        { "role": "Music", "name": "“Sand and Bone” by LED" },
+        { "role": "Dancer", "name": "Selby Jenkins" }
+      ]
+    }
+  ]
+}

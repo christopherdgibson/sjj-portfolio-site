@@ -1,0 +1,25 @@
+{
+  "pageTitle": "Contact",
+  "intro": "happily open for artistic collaboration, choreography, creative assistance/ direction, performance opportunities, private or group dance lessons, and/or modeling.",
+  "email": "selbyjunejenkins@gmail.com",
+  "socials": [
+    {
+      "platform": "instagram",
+      "label": "Instagram",
+      "handle": "@selbyjune",
+      "url": "https://instagram.com/selbyjune"
+    },
+    {
+      "platform": "facebook",
+      "label": "Facebook",
+      "handle": "Page Name",
+      "url": "https://facebook.com/selby.jenkins.1"
+    },
+    {
+      "platform": "vimeo",
+      "label": "Vimeo",
+      "handle": "vimeo.com/user49006818",
+      "url": "https://vimeo.com/user49006818"
+    }
+  ]
+}
