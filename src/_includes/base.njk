@@ -1,20 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <style>
-            #startupOverlay {
-            position: fixed;
-            inset: 0;
-            background: var(--bg);
-            z-index: 100;
-            opacity: 1;
-            }
-            #startupOverlay.hidden {
-            transition: opacity 0.15s ease-out;
-            opacity: 0;
-            pointer-events: none;
-            }
-        </style>
         <base href="/" />
         <meta charset="UTF-8" />
         <meta
@@ -63,6 +49,8 @@
     {% set videosActive = (currentPath == videosPath) or (currentPath.startsWith(videosPath + "/")) %}
     {% set homeActive = bioActive or videosActive %}
 
+    <!-- Lightweight flowing silk-ribbon canvas (pointer-events: none; zero scroll blocking) -->
+    <canvas id="ribbon-canvas" aria-hidden="true"></canvas>
     <header class="site-header">
         <a href="{{ '/' | url }}" class="site-header__name">{{ site.name | default("Selby Jenkins") }}</a>
         

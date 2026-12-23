@@ -12,9 +12,12 @@
 :root{
   --floor:#ECEBF1; --ink:#1B1522; --muted:#6A6475; --rule:#CFCCD8;
   --blue:#2C35D6; --blush:#F2D6DA;
+  --accent: var(--blue);
   /* --serif:"Instrument Serif",Georgia,serif; */
-  --serif: Georgia,serif;
-  --sans:"Figtree",system-ui,sans-serif;
+  /* --serif: Georgia,serif; */
+  /* --sans:"Figtree",system-ui,sans-serif; */
+  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --gutter:clamp(1.25rem,5vw,4rem);
   --max-width-projects: 960px;
   --grain-opacity: 0.13;
@@ -35,7 +38,14 @@
 *,*::before,*::after{box-sizing:border-box}
 
 html{scroll-behavior:smooth;height:100%}
-
+#ribbon-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
 body {
   display: flex;
   flex-direction: column;

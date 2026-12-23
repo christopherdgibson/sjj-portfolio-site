@@ -1,7 +1,7 @@
 {
   "hero": {
     "eyebrow": "Choreography · Performance · Research",
-    "title": "Selby Jenkins",
+    "name": {"first":"Selby", "last": "Jenkins"},
     "leads": [
       "Selby Jenkins (1998) is a professionally-trained dancer, choreographer, and maker from the unceded territory of the Shoshone, Bannock, and Northern Paiute peoples (Boise, Idaho). She has been dancing since she was 4 years old, dancing professionally since she was 16, and graduated with a Professional Bachelors in Dance at the age of 24 (2022).",
       "Selby is currently based in Brussels, Belgium."

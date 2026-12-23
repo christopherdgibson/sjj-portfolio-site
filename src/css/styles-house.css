@@ -181,6 +181,10 @@
   letter-spacing: -0.025em;
 }
 
+.home-hero__title em {
+  color: var(--accent);
+}
+
 .home-hero__lead {
   /* margin: 0; */
   max-width: 36rem;
@@ -191,7 +195,7 @@
 
 .home-hero--with-media {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  /* grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); */
   gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
   max-width: none;

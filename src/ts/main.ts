@@ -1,3 +1,4 @@
+import { initRibbonMotion } from "./ribbonMotion";
 
 const root = document.documentElement;
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -455,3 +456,4 @@ initCardTilt('.home-card__slot', '.home-card', 3.5);
 initGalleryScatter('.bio-gallery__card');
 initCopyEmail({btnSelector: '[data-copy-email', parentSelector: '.contact-block', valueAttr: "[data-email-value]", statusAttr: "[data-copy-status]"})
 initImageReveal();
+initRibbonMotion();

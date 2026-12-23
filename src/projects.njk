@@ -43,7 +43,7 @@ title: Projects
           </li>
         {% endif %}
 
-        <li class="past-item" data-preview-img={{entry.image}}>
+        <li class="past-item"{% if entry.image %} data-preview-img="{{ entry.image }}"{% endif %}>
           <div class="past-item__main">
             <strong>{{ entry.title }}</strong>{% if entry.credit %} <span class="past-item__credit">{{ entry.credit }}</span>{% endif %}
           </div>

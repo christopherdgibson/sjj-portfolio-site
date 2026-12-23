@@ -10,7 +10,7 @@ title: "Selby Jenkins - Home"
       {% if home.hero.eyebrow %}
         <p class="home-hero__eyebrow">{{ home.hero.eyebrow }}</p>
       {% endif %}
-      <h1 class="home-hero__title">{{ home.hero.title }}</h1>
+      <h1 class="home-hero__title">{{ home.hero.name.first}} <em>{{ home.hero.name.last }}</em></h1>
       {% if home.hero.leads %}
         {% for lead in home.hero.leads %}
             <p class="home-hero__lead">{{ lead }}</p>
@@ -18,8 +18,7 @@ title: "Selby Jenkins - Home"
       {% endif %}
     </div>
 
-    <!--
-    {% if home.hero.image %}
+    {# {% if home.hero.image %}
       <div class="home-hero__media">
         <img
           src="{{ home.hero.image | url }}"
@@ -30,8 +29,7 @@ title: "Selby Jenkins - Home"
           data-credit="{{ home.hero.credit or '' }}"
         />
       </div>
-    {% endif %}
-    --!>
+    {% endif %} #}
   </header>
 {% endif %}
 

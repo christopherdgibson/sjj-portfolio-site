@@ -20,7 +20,12 @@ collections:
           widget: "object"
           fields:
             - { name: "eyebrow", label: "Small Label Above Title", widget: "string", required: false }
-            - { name: "title", label: "Main Title", widget: "string" }
+            - name: "name"
+              label: "Title Name"
+              widget: "object"
+              fields:
+              - { name: "first", label: "Title First Name", widget: "string", required: false }
+              - { name: "last", label: "Title Last Name", widget: "string", required: false }
             - name: "leads"
               label: "Short Intro"
               widget: "list"
