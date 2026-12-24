@@ -66,66 +66,70 @@
         </button>
 
         <nav id="primary-nav"class="site-nav" aria-label="Primary">
-            <div class="site-nav__item">
-                <a
-                    href="{{ '/' | url }}"
-                    {% if currentPath == homePath %}
-                    aria-current="page"
-                    {% elif homeActive %}
-                    data-section-active="true"
-                    {% endif %}
-                >House</a>
-
-                <ul class="site-nav__submenu">
-                    <li>
-                        <a
-                            href="{{ '/biography/' | url }}"
-                            {% if currentPath == bioPath %}
-                            aria-current="page"
-                            {% elif bioActive %}
-                            data-section-active="true"
-                            {% endif %}
-                        >Biography</a>
-                    </li>
-                    <li>
-                        <a
-                            href="{{ '/videos/' | url }}"
-                            {% if currentPath == videosPath %}
-                            aria-current="page"
-                            {% elif videosActive %}
-                            data-section-active="true"
-                            {% endif %}
-                        >Videos</a>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="site-nav__item">
-                <a
-                    href="{{ '/projects/' | url }}"
-                    {% if currentPath == projectsPath %}
+            <div class="nav-wrapper">
+                <div class="site-nav__item">
+                    <a
+                        href="{{ '/' | url }}"
+                        {% if currentPath == homePath %}
                         aria-current="page"
-                    {% elif projectsActive %}
+                        {% elif homeActive %}
                         data-section-active="true"
+                        {% endif %}
+                    >House</a>
+
+                    <ul class="site-nav__submenu">
+                        <li>
+                            <a
+                                href="{{ '/biography/' | url }}"
+                                {% if currentPath == bioPath %}
+                                aria-current="page"
+                                {% elif bioActive %}
+                                data-section-active="true"
+                                {% endif %}
+                            >Biography</a>
+                        </li>
+                        <li>
+                            <a
+                                href="{{ '/videos/' | url }}"
+                                {% if currentPath == videosPath %}
+                                aria-current="page"
+                                {% elif videosActive %}
+                                data-section-active="true"
+                                {% endif %}
+                            >Videos</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="site-nav__item">
+                    <a
+                        href="{{ '/projects/' | url }}"
+                        {% if currentPath == projectsPath %}
+                            aria-current="page"
+                        {% elif projectsActive %}
+                            data-section-active="true"
+                        {% endif %}
+                    >Projects</a>
+
+                    <ul class="site-nav__submenu">
+                        <li>
+                            <a href="{{ '/projects/#ongoing-section' | url }}">Ongoing</a>
+                        </li>
+                        <li>
+                            <a href="{{ '/projects/#past-section' | url }}">Past</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="site-nav__item">
+
+                <a
+                    href="{{ '/contact/' | url }}"
+                    {% if currentPath == contactPath %}
+                    aria-current="page"
                     {% endif %}
-                >Projects</a>
-
-                <ul class="site-nav__submenu">
-                    <li>
-                        <a href="{{ '/projects/#ongoing-section' | url }}">Ongoing</a>
-                    </li>
-                    <li>
-                        <a href="{{ '/projects/#past-section' | url }}">Past</a>
-                    </li>
-                </ul>
+                >Contact</a>
+                </div>
             </div>
-
-            <a
-                href="{{ '/contact/' | url }}"
-                {% if currentPath == contactPath %}
-                aria-current="page"
-                {% endif %}
-            >Contact</a>
 
             <button class="theme-toggle" id="theme" type="button" aria-label="Switch colour theme" data-theme-toggle>
                 <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>

@@ -52,27 +52,28 @@ title: Biography
   <section class="bio-text" aria-labelledby="bio-heading">
     <h2 id="bio-heading">{{ biography.bio.heading }}</h2>
 
+    {% if biography.bio.image %}
+    <figure class="bio-text__media">
+      <img
+        src="{{ biography.bio.image | url }}"
+        alt="{{ biography.bio.imageAlt or biography.bio.heading }}"
+        class="lightbox-trigger"
+        data-full-src="{{ biography.bio.image | url }}"
+        data-title="{{ biography.bio.heading }}"
+        data-credit="{{ biography.bio.credit or '' }}"
+      />
+      {% if biography.bio.credit %}
+        <figcaption class="bio-text__credit">{{ biography.bio.credit }}</figcaption>
+      {% endif %}
+    </figure>
+    {% endif %}
+
     <div class="bio-text__copy">
       {% for paragraph in biography.bio.paragraphs %}
         <p>{{ paragraph | mdInline | safe }}</p>
       {% endfor %}
     </div>
 
-    {% if biography.bio.image %}
-      <figure class="bio-text__media">
-        <img
-          src="{{ biography.bio.image | url }}"
-          alt="{{ biography.bio.imageAlt or biography.bio.heading }}"
-          class="lightbox-trigger"
-          data-full-src="{{ biography.bio.image | url }}"
-          data-title="{{ biography.bio.heading }}"
-          data-credit="{{ biography.bio.credit or '' }}"
-        />
-        {% if biography.bio.credit %}
-          <figcaption class="bio-text__credit">{{ biography.bio.credit }}</figcaption>
-        {% endif %}
-      </figure>
-    {% endif %}
   </section>
 
   {# 4. Addable Pictures with Title, Location & Credit #}

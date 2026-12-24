@@ -80,6 +80,12 @@ nav a[aria-current="page"] {border-bottom-color: currentColor;} */
   font-size: 0.95rem;
 }
 
+.nav-wrapper {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+}
+
 .site-nav__item {
   position: relative;
 }
@@ -185,6 +191,10 @@ nav a[aria-current="page"] {border-bottom-color: currentColor;} */
 }
 
 @media (max-width: 767px) {
+  .nav-wrapper {
+    flex-direction: column;
+    gap: 0;
+  }
   .site-header {
     position: relative;
     flex-wrap: wrap;
@@ -205,6 +215,8 @@ nav a[aria-current="page"] {border-bottom-color: currentColor;} */
     /* width: 100%;
     padding-top: 1rem;
     border-top: 1px solid var(--rule); */
+    flex-direction: row;
+    justify-content: space-between;
   }
 
   .site-nav.is-open {

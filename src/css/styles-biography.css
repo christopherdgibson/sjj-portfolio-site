@@ -51,15 +51,9 @@ h2 {
 
 /* --- Biography: Main Text & Headshot --- */
 .bio-text {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr);
   gap: 2rem;
   align-items: start;
   margin-bottom: 3.5rem;
-}
-
-.bio-text__copy {
-  max-width: 65ch;
 }
 
 .bio-text__copy h2 {
@@ -71,8 +65,13 @@ h2 {
   line-height: 1.65;
 }
 
-.bio-text__media {
-  margin: 0;
+@media (min-width: 768px) {
+  .bio-text__media {
+    float: right;
+    margin: 0 0 1rem 1rem;
+      max-width: 50%;
+
+  }
 }
 
 .bio-text__media img {
@@ -92,12 +91,7 @@ h2 {
 
 @media (max-width: 767px) {
   .bio-text {
-    grid-template-columns: 1fr;
     gap: 1.5rem;
-  }
-
-  .bio-text__media {
-    max-width: 320px;
   }
 }
 
@@ -108,7 +102,6 @@ h2 {
 
 .bio-text h2 {
   margin-bottom: 1rem;
-  grid-column: 1/3;
 }
 
 .bio-text p {
