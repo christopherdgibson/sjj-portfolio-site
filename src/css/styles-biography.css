@@ -1,20 +1,4 @@
-/* Shared page wrapper (reusable on .projects-page and .biography-page) */
-.page-container {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 2.5rem 1.25rem 4rem;
-}
-
-.page-container h1,
-.page-container h2 {
-  margin-top: 0;
-}
-
 /* --- Biography: Hero --- */
-.bio-hero {
-  margin-bottom: 2.5rem;
-}
-
 .bio-hero__media img {
   display: block;
   width: 100%;

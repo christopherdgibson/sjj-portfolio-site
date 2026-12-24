@@ -32,15 +32,15 @@
   display: inline-block;
   font: 400 clamp(1.6rem, 3vw, 2.35rem)/1.15 var(--serif);
   text-decoration: none;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid transparent;
   padding-bottom: 0.2rem;
   overflow-wrap: anywhere;
   transition: border-color 0.25s ease, color 0.25s ease;
 }
 
 .contact-email:hover {
-  color: var(--blue);
-  border-bottom-color: var(--blue);
+  color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 
 /* Fixed-size tracks keep cards consistent without stretching to fill full width */
@@ -80,7 +80,7 @@
 .contact-icon-card:hover,
 .contact-icon-card:focus-visible {
   transform: translateY(-3px);
-  border-color: var(--blue);
+  border-color: var(--accent);
   background: color-mix(in srgb, var(--blush) 45%, transparent);
 }
 
@@ -94,7 +94,7 @@
 
 .contact-icon-card:hover .contact-icon-card__icon,
 .contact-icon-card:focus-visible .contact-icon-card__icon {
-  color: var(--blue);
+  color: var(--accent);
   transform: scale(1.08);
 }
 
@@ -142,8 +142,8 @@
 
 .copy-email-btn:hover,
 .copy-email-btn:focus-visible {
-  color: var(--blue);
-  border-color: var(--blue);
+  color: var(--accent);
+  border-color: var(--accent);
   background: color-mix(in srgb, var(--blush) 45%, transparent);
 }
 
@@ -163,8 +163,8 @@
 
 .copy-email-btn[data-copied="true"] {
   color: var(--floor);
-  border-color: var(--blue);
-  background: var(--blue);
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
 .copy-email-btn[data-copied="true"] .copy-email-btn__icon--copy {
@@ -183,7 +183,7 @@
 }
 
 .copy-email-status {
-  color: var(--blue);
+  color: var(--accent);
   /* font-size: 1rem;
   position: absolute;
   bottom: 150%;

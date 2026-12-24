@@ -1,13 +1,14 @@
 ---
 layout: base.njk
-title: Videos - Selby Jenkins
+title: Videos
 ---
 
 <section class="page-container videos-page">
-  <section class="videos-header">
+  <section class="page-hero">
     <h1 class="page-heading">{{ videos.pageTitle | default("Videos") }}</h1>
     {% if videos.intro %}
-      <p class="videos-intro">{{ videos.intro }}</p>
+    <div class="accent-line"></div>
+    <p class="hero-intro">{{ videos.intro | mdInline | safe }}</p>
     {% endif %}
   </section>
 

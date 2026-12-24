@@ -3,14 +3,39 @@ layout: base.njk
 title: Projects
 ---
 
-<section class="projects-page">
-  <section class="ongoing-projects" aria-labelledby="ongoing-heading">
-    <h1 id="ongoing-heading" class="page-heading">Ongoing</h1>
+<div class="page-container projects-page">
+  <section class="page-hero">
+    <h1 class="page-heading">{{ projects.pageTitle | default("Projects") }}</h1>
+    {% if projects.intro %}
+    <div class="accent-line"></div>
+    <p class="hero-intro">{{ projects.intro | mdInline | safe }}</p>
+    {% endif %}
+  </section>
 
-    {% for item in projects.ongoing %}
+
+  {% set ongoing = projects.ongoing %}
+  {% if ongoing %}
+  <section id="ongoing-section" class="ongoing-projects" aria-labelledby="ongoing-heading">
+
+    <div class="section-header">
+      <div>
+        {% if ongoing.eyebrow %}
+        <div class="eyebrow"><span>01</span> · {{ ongoing.eyebrow }}</div>
+        {% endif %}
+        
+        <h2 class="section-title">
+            {{ ongoing.title | default("Ongoing") }}
+        </h2>
+      </div>
+      {% if ongoing.description %}
+      <p class="section-desc">{{ ongoing.description }}</p>
+      {% endif %}
+    </div>
+
+    {% for item in ongoing.items %}
       <article class="ongoing-item{% if loop.index0 % 2 == 1 %} ongoing-item--reversed{% endif %}">
         <div class="ongoing-item__text">
-          <h2>{{ item.title }}</h2>
+          <h3>{{ item.title }}</h3>
           {% for line in item.lines %}
             <p>{{ line }}</p>
           {% endfor %}
@@ -28,14 +53,36 @@ title: Projects
         </div>
       </article>
     {% endfor %}
+    
   </section>
+  {% endif %}
 
-  <section class="past-projects" aria-labelledby="past-heading">
-    <h2 id="past-heading">Past</h2>
+  {% set past = projects.past %}
+  {% if past %}
+  <section id="past-section" class="past-projects" aria-labelledby="past-heading">
+
+     <div class="section-header">
+      <div>
+        {% if past.eyebrow %}
+        <div class="eyebrow"><span>02</span> · {{ past.eyebrow }}</div>
+        {% endif %}
+        
+        <h2 class="section-title">
+          {% if past.title %}
+            {{ past.title }}
+          {% else %}
+            Past
+          {% endif %}
+        </h2>
+      </div>
+      {% if past.description %}
+      <p class="section-desc">{{ past.description }}</p>
+      {% endif %}
+    </div>
 
     <ul class="past-list">
       {% set currentYear = "" %}
-      {% for entry in projects.past %}
+      {% for entry in past.items %}
         {% if entry.year and entry.year != currentYear %}
           {% set currentYear = entry.year %}
           <li class="past-year-heading">
@@ -54,4 +101,6 @@ title: Projects
       {% endfor %}
     </ul>
   </section>
-</section>
+  {% endif %}
+
+</div>

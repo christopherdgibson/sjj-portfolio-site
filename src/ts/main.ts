@@ -56,9 +56,6 @@ interface EmailCopyProps {
 //   update();
 // })();
 
-
-
-
 function initNavToggle(selector: string) {
     const navToggle = document.querySelector<HTMLButtonElement>(selector);
     const siteNav = document.getElementById("primary-nav");
@@ -72,26 +69,30 @@ function initNavToggle(selector: string) {
 }
 
 function initThemeToggle(toggleAttr: string, themeAttr: string) {
-    const themeToggle = document.querySelector<HTMLElement>(`[${toggleAttr}]`)
+  const root = document.documentElement;
+  const themeToggle = document.querySelector<HTMLElement>(`[${toggleAttr}]`);
 
-    const applyTheme = (theme: ThemePref): void => {
-        try {
-            localStorage.setItem("theme", theme);
-        } catch { }
-        if (themeToggle) {
-            themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
-            root.dataset.theme = theme;
-        }
+  const applyTheme = (theme: ThemePref, persist = true): void => {
+    root.setAttribute(themeAttr, theme);
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
     }
+    if (persist) {
+      try {
+        localStorage.setItem("theme", theme);
+      } catch {}
+    }
+  };
 
-    const initialTheme = root.getAttribute(themeAttr) === "dark" ? "dark" : "light";
-    applyTheme(initialTheme);
+  // Sync aria-pressed to whatever the inline <head> script already set—don't overwrite localStorage on load
+  const initialTheme: ThemePref =
+    root.getAttribute(themeAttr) === "dark" ? "dark" : "light";
+  applyTheme(initialTheme, false);
 
-    themeToggle?. addEventListener('click', (e) => {
-        const current = root.getAttribute(themeAttr) === "dark" ? "dark" : "light";
-        console.log(current);
-        applyTheme(current == "dark" ? "light" : "dark")
-    })
+  themeToggle?.addEventListener("click", () => {
+    const current = root.getAttribute(themeAttr) === "dark" ? "dark" : "light";
+    applyTheme(current === "dark" ? "light" : "dark", true);
+  });
 }
 
 function initImageReveal() {

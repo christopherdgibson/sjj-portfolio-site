@@ -1,12 +1,33 @@
 ---
 layout: base.njk
-title: "Selby Jenkins - Home"
+title: "House"
 ---
 
-<section class="page-container home-page">
+<div class="page-container home-page">
   {% if home.hero %}
-  <header class="home-hero{% if home.hero.image %} home-hero--with-media{% endif %}">
-    <div class="home-hero__text">
+  <section class="home-hero {% if home.hero.image %} home-hero--with-media{% endif %}">
+
+    <div class="hero-grid">
+      <div>
+        {% if home.hero.eyebrow %}
+          <p class="home-hero__eyebrow">{{ home.hero.eyebrow }}</p>
+        {% endif %}
+        <h1 class="home-hero__title">{{ home.hero.name.first}} <em>{{ home.hero.name.last }}</em></h1>
+      </div>
+      {% if home.hero.leads %}
+        <div class="hero-aside">
+          {% for lead in home.hero.leads %}
+            <p class="hero-statement">{{ lead }}</p>
+          {% endfor %}
+          <div class="hero-meta">
+            <span>{{home.hero.meta}}</span>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+
+    {# <div class="home-hero__text">
       {% if home.hero.eyebrow %}
         <p class="home-hero__eyebrow">{{ home.hero.eyebrow }}</p>
       {% endif %}
@@ -16,7 +37,7 @@ title: "Selby Jenkins - Home"
             <p class="home-hero__lead">{{ lead }}</p>
         {% endfor %}
       {% endif %}
-    </div>
+    </div> #}
 
     {# {% if home.hero.image %}
       <div class="home-hero__media">
@@ -30,7 +51,7 @@ title: "Selby Jenkins - Home"
         />
       </div>
     {% endif %} #}
-  </header>
+    </section>
 {% endif %}
 
   <div class="home-cards">
@@ -57,4 +78,4 @@ title: "Selby Jenkins - Home"
       </div>
     {% endfor %}
   </div>
-</section>
+</div>

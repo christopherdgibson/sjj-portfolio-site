@@ -7,33 +7,34 @@
             name="viewport"
             content="width=device-width, initial-scale=1.0"
         />
-        <title id="title-placeholder">Selby Jenkins - House</title>
-        <link rel="stylesheet" href={{ "/css/style.css" | url }} />
-        <!-- <link rel="icon" type="image/x-icon" href="/images/favicon.ico" /> -->
-        <link rel="icon" type="image/svg+xml" href={{ "/images/favicon.svg" | url }}/>
+        <title>{% if title %}{{ title }} · Selby Jenkins{% else %}Selby Jenkins{% endif %}</title>
+        <title></title>
         <script>
             (function () {
                 var root = document.documentElement;
-                var saved = localStorage.getItem("theme");
                 var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-                
 
-                var dark = matchMedia("(prefers-color-scheme: dark)").matches;
                 try {
-                    var t = localStorage.getItem("theme");
-                    if (t) dark = t === "dark";
+                    var saved = localStorage.getItem("theme");
+                    if (saved === "dark" || saved === "light") {
+                        prefersDark = saved === "dark";
+                    }
                 } catch (e) {}
-                root.dataset.theme = dark ? "dark" : "light";
+
+                root.setAttribute("data-theme", prefersDark ? "dark" : "light");
 
                 try {
                     var h = JSON.parse(localStorage.getItem("hue"));
                     if (h && isFinite(h.hue) && isFinite(h.accent)) {
-                    root.style.setProperty("--hue", h.hue);
-                    root.style.setProperty("--hue-accent", h.accent);
+                        root.style.setProperty("--hue", h.hue);
+                        root.style.setProperty("--hue-accent", h.accent);
                     }
                 } catch (e) {}
             })();
         </script>
+        <link rel="stylesheet" href={{ "/css/style.css" | url }} />
+        <!-- <link rel="icon" type="image/x-icon" href="/images/favicon.ico" /> -->
+        <link rel="icon" type="image/svg+xml" href={{ "/images/favicon.svg" | url }}/>
     </head>
 
     {% set currentPath = (page.url | url) | replace(r/\/+$/, "") %}
@@ -111,10 +112,10 @@
 
                 <ul class="site-nav__submenu">
                     <li>
-                        <a href="{{ '/projects/#ongoing-heading' | url }}">Ongoing</a>
+                        <a href="{{ '/projects/#ongoing-section' | url }}">Ongoing</a>
                     </li>
                     <li>
-                        <a href="{{ '/projects/#past-heading' | url }}">Past</a>
+                        <a href="{{ '/projects/#past-section' | url }}">Past</a>
                     </li>
                 </ul>
             </div>

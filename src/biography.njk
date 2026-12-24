@@ -5,13 +5,13 @@ title: Biography
 
 <section class="page-container biography-page">
   {# 1. Hero Section #}
-  <section class="bio-hero">
+  <section class="page-hero">
 
-    <div class="bio-hero__content">
       <h1 class="page-heading">{{ biography.hero.title }}</h1>
        
       {% if biography.hero.subtitle %}
-        <p class="bio-hero__subtitle">{{ biography.hero.subtitle }}</p>
+        <div class="accent-line"></div>
+        <p class="hero-intro">{{ biography.hero.subtitle }}</p>
       {% endif %}
     {% if biography.hero.image %}
       <div class="bio-hero__media">
@@ -26,9 +26,8 @@ title: Biography
       </div>
     {% endif %}
     {% for paragraph in biography.hero.paragraphs %}
-        <p>{{ paragraph }}</p>
+        <div>{{ paragraph }}</div>
     {% endfor %}
-    </div>
   </section>
 
   {# 2. Three Adaptable Photos #}

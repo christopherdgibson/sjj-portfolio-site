@@ -3,13 +3,15 @@ layout: base.njk
 title: Contact
 ---
 
-<section class="contact-page">
-  <section class="contact-header">
+<div class="contact-page">
+  <section class="page-hero">
     <h1 class="page-heading">{{ contact.pageTitle | default("Contact") }}</h1>
     {% if contact.intro %}
-      <p class="contact-intro">{{ contact.intro }}</p>
+    <div class="accent-line"></div>
+    <p class="hero-intro">{{ contact.intro | mdInline | safe }}</p>
     {% endif %}
   </section>
+
 
   <div class="contact-grid">
     {% if contact.email and (contact.email | trim) %}
@@ -17,8 +19,8 @@ title: Contact
         <span class="contact-label">Email</span>
         <div class="contact-email-row">
           <a href="mailto:{{ contact.email | trim }}" class="contact-email" data-email-value="{{ contact.email | trim }}">{{ contact.email | trim }}</a>
-          <!--<div class="copy-email-btn-wrapper">
-          <span class="copy-email-status" role="status" aria-live="polite" data-copy-status></span>--!>
+          {# <div class="copy-email-btn-wrapper">
+          <span class="copy-email-status" role="status" aria-live="polite" data-copy-status></span> #}
             <button
               type="button"
               class="copy-email-btn"
@@ -39,8 +41,8 @@ title: Contact
                 stroke-linejoin="round"
                 aria-hidden="true"
               >
-                <!--<rect x="9" y="9" width="11" height="11" rx="2.5" />
-                <path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5" /> --!>
+                {# <rect x="9" y="9" width="11" height="11" rx="2.5" />
+                <path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5" /> #}
                 <rect x="8" y="3" width="8" height="4" rx="1.5" />
                 <path d="M8 5H6.5A2.5 2.5 0 0 0 4 7.5v11A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-11A2.5 2.5 0 0 0 17.5 5H16" />
               </svg>
@@ -60,7 +62,7 @@ title: Contact
                 <path d="M5 12.5l4.5 4.5L19 7.5" />
               </svg>
             </button>
-          <!--</div>--!>
+          {# </div> #}
         </div>
         <span class="copy-email-status" role="status" aria-live="polite" data-copy-status></span>
       </div>
@@ -119,4 +121,4 @@ title: Contact
       </div>
     {% endif %}
   </div>
-</section>
+</div>

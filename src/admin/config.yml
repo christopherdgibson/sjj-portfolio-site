@@ -126,6 +126,7 @@ collections:
         label: "Projects Page"
         file: "src/_data/projects.json"
         fields:
+          - { name: "intro", label: "Page Intro", widget: "markdown", required: false }
           - name: "ongoing"
             label: "Ongoing Projects"
             widget: "list"
